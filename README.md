@@ -8,19 +8,38 @@ The Windows x64 release includes an unsigned installer and portable executable. 
 
 See the [release notes](docs/RELEASE-1.0.0.md) and [QA report](docs/QA-1.0.0.md) for build provenance and limits.
 
-## Requirements
+## Try it on Windows without a GPU or model download
 
-Python 3.11–3.12, `uv`, Node.js 20+, and pnpm. FFmpeg is optional and is not needed for WAV export.
+From PowerShell, with Git, Python 3.11–3.12, `uv`, Node.js 22, and pnpm 10.15.1:
 
-## Run
-
-```sh
-uv sync
-pnpm install
+```powershell
+git clone https://github.com/DDDD-433/openmusic-studio.git
+cd openmusic-studio
+uv sync --frozen
+pnpm install --frozen-lockfile --ignore-scripts
+$env:OPENMUSIC_MUSIC_BACKEND = 'mock'
+$env:OPENMUSIC_DATA_DIR = Join-Path ([IO.Path]::GetTempPath()) ("openmusic-demo-" + [guid]::NewGuid())
 pnpm dev
 ```
 
-Open the local Vite URL printed in the terminal. The API listens on `127.0.0.1:8000`; Vite proxies `/api` locally. Data defaults to the platform-specific OpenMusicStudio user data directory; set `OPENMUSIC_DATA_DIR` to choose another directory.
+Open the Vite URL printed in the terminal (usually `http://127.0.0.1:5173`). The API must be able to bind to `127.0.0.1:8000` first. If either port is already in use, stop the conflicting development server only if it is yours, then retry.
+
+1. Choose **Create project** and name it **Demo**.
+2. In **Describe your song**, enter `warm indie pop with acoustic guitar`, then select **Generate song**.
+3. Play **Version 1**. Select **New version**, switch back to the original, and choose **Export → WAV**.
+
+This is a workflow demo: mock mode writes a synthetic WAV, not a real AI-generated song. Its data directory is separate from any existing OpenMusic work. Initial dependency installation uses the network; the mock workflow does not need a model server. For a real track, install [the separate local ACE-Step backend](docs/ACE-STEP.md) and enable it explicitly. Desktop packaging is separate; see [the release notes](docs/RELEASE-1.0.0.md).
+
+### Reproduce the smoke check
+
+```powershell
+uv run --frozen pytest -q apps/api/tests/test_api.py::test_loop_export_and_versions
+pnpm --filter web build
+pnpm --filter web exec playwright install chromium
+pnpm --filter web exec playwright test smoke.spec.ts --grep "local mock" --workers=1
+```
+
+The browser test starts its own servers, so first stop `pnpm dev` if you ran it above. The Windows source checkout was tested with Node 22 and Python 3.12: the API test, web build, and browser flow for generating, playing, switching versions, and exporting a WAV passed. These checks did not rerun real ACE-Step or exercise the Windows installer.
 
 ## Verify
 
@@ -33,7 +52,7 @@ pnpm --filter web test:acestep
 pnpm --filter web test:acestep-fake
 ```
 
-The Playwright smoke test starts both servers using an isolated `storage/playwright` directory and requires a locally installed Playwright Chromium browser. Stop any existing servers on ports 5173 and 8000 before running the browser tests; the fake-server test also uses port 18081. The registry is metadata, not installed models. The eight license snapshot files are marked placeholders, not full upstream licenses. Replace and verify them against the exact checkpoints before shipping weights; incomplete snapshots cannot be accepted.
+The Playwright smoke test starts both servers using an isolated `storage/playwright` directory and requires a locally installed Playwright Chromium browser. Stop any existing servers on ports 5173 and 8000 before running the browser tests; the fake-server test also uses port 18081. The registry is metadata, not installed models. Some model license snapshots are incomplete. Verify each snapshot against its exact checkpoint before distributing weights; the app rejects incomplete snapshots where acceptance is required.
 
 ## ACE-Step
 
