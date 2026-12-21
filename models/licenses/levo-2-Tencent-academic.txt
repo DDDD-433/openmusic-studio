@@ -1,0 +1,6 @@
+Model: LeVo 2 / SongGeneration 2
+License: Tencent SongGeneration License
+Source URL: https://github.com/tencent-ailab/SongGeneration
+License URL: https://github.com/tencent-ailab/SongGeneration/blob/main/LICENSE
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING

@@ -1,0 +1,8 @@
+Model: Chatterbox
+License: MIT
+License URL: https://huggingface.co/ResembleAI/chatterbox
+Source URL: https://huggingface.co/ResembleAI/chatterbox
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING
+(placeholder; NOT integrated as a backend in this release. Watermarking required
+by its license terms when used.)

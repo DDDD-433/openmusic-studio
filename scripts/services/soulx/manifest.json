@@ -1,0 +1,71 @@
+{
+  "name": "soulx-singer",
+  "license": "Apache-2.0 (code and model.pt weights; 42k-hr training corpus provenance undisclosed)",
+  "license_url": "https://huggingface.co/Soul-AILab/SoulX-Singer",
+  "code_repo": "https://github.com/Soul-AILab/SoulX-Singer.git",
+  "code_revision": "81aeb3ae772c70093c3de74dc23c92d983801ae4",
+  "repo_id": "Soul-AILab/SoulX-Singer",
+  "revision": "40493ad90286056c7a9095035164434a79daa8c9",
+  "source_url": "https://huggingface.co/Soul-AILab/SoulX-Singer",
+  "default_port": 8400,
+  "openmusic_env": {
+    "OPENMUSIC_VOCAL_BACKEND": "soulx",
+    "OPENMUSIC_VOCAL_URL": "http://127.0.0.1:8400"
+  },
+  "python": "3.10",
+  "torch_pins": [
+    "torch==2.8.0",
+    "torchaudio==2.8.0"
+  ],
+  "pip_packages": [
+    "numpy==1.26.4",
+    "scipy==1.12.0",
+    "librosa==0.11.0",
+    "numba==0.60.0",
+    "soundfile==0.13.1",
+    "transformers==4.41.2",
+    "accelerate==1.11.0",
+    "omegaconf==2.3.0",
+    "tqdm==4.67.1",
+    "g2pM==0.1.2.5",
+    "ToJyutping==3.2.0",
+    "nltk==3.9.2",
+    "inflect==7.6.0",
+    "huggingface-hub==0.36.2"
+  ],
+  "no_deps_pip_packages": [
+    "g2p_en==2.1.0"
+  ],
+  "nltk_corpora": [
+    "cmudict",
+    "averaged_perceptron_tagger",
+    "averaged_perceptron_tagger_eng"
+  ],
+  "shipped_voices": [],
+  "supported_languages": ["en", "zh", "yue"],
+  "approx_download_gib": 2.65,
+  "code_files": [
+    {
+      "path": "soulxsinger/utils/phoneme/phone_set.json",
+      "bytes": 44629,
+      "sha256": "1f28c4fdf8e9b68af42ef706b92b7fa86eb857555610ba271d84148776d5c3b8"
+    }
+  ],
+  "files": [
+    {
+      "path": "config.yaml",
+      "bytes": 579,
+      "sha256": "d164c978dde6f57e1075bc21ef5f9b7b27895267f35b735cebe863418492be38"
+    },
+    {
+      "path": "model.pt",
+      "bytes": 2818092278,
+      "sha256": "447eaf41f91a6b6659d55e9ec3c9b809221724fb8592aebaec35a23751a5b500"
+    }
+  ],
+  "transitive_notes": {
+    "g2p_en_no_deps": "Installed with --no-deps (plus nltk, inflect, numpy) to exclude unused GPL 'distance==0.1.3'.",
+    "soxr": "LGPL-2.1-or-later (librosa transitive in isolated venv only; never bundled in OpenMusic installers).",
+    "excluded_preprocess": "SoulX-Singer-Preprocess (GPL-3.0 dereverb_mel_band_roformer, unlicensed mel-band-roformer-karaoke, GPL-3.0 praat-parselmouth, nemo_toolkit, funasr, pyworld, webrtcvad) is intentionally excluded."
+  }
+}

@@ -1,0 +1,29 @@
+Tool: Demucs (htdemucs) — stem separation
+Code license: MIT (github.com/adefossez/demucs — maintained fork of github.com/facebookresearch/demucs, both MIT)
+Weights license (registry summary): research-only (code MIT; weights not commercially cleared)
+License URL: https://github.com/adefossez/demucs/blob/main/LICENSE
+
+WEIGHTS LICENSE STATUS: NOT COMMERCIAALLY CLEARED.
+
+The pretrained checkpoints are NOT covered by the code's MIT license. The author's own
+statements (verbatim from the maintained fork's README): "The license of the weights is
+not clear: MusDB contains some data that were only usable for research purpose. I sadly
+cannot help granting a license, both coming from Meta custom data, or from the original
+MusDB data." The author separately clarified (github.com/facebookresearch/demucs
+discussion #327, May 2022) that the pretrained weights were provided only for scientific
+purposes.
+
+htdemucs was trained on MUSDB18-HQ (about 46 of 150 tracks CC BY-NC-SA 4.0; the dataset
+states educational purposes only) plus ~800 undocumented internal Meta songs. The
+6-source variant was trained only on Meta internal data.
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING
+(this placeholder intentionally blocks license acceptance in the app; there is no
+clean commercial license to archive for these weights. A user who wants commercial
+stems must supply their own licensed separation model.)
+
+Sources verified 2026-11-18:
+- https://github.com/adefossez/demucs (README License section)
+- https://github.com/facebookresearch/demucs/issues/327
+- https://demucs.net/licensing
+- MUSDB18-HQ terms via https://audioshake.ai (article by the dataset co-creator)

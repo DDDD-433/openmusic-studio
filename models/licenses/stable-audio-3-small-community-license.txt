@@ -1,0 +1,6 @@
+Model: Stable Audio 3.0 Small
+License: Stability AI Community License
+Source URL: https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models
+License URL: https://stability.ai/license
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING

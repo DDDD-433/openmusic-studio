@@ -1,0 +1,20 @@
+{
+  "name": "openmusic-studio-desktop",
+  "productName": "OpenMusic Studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first OpenMusic Studio desktop shell",
+  "main": "main.cjs",
+  "scripts": {
+    "build:web": "pnpm --dir ../web build",
+    "dev": "pnpm --dir ../web build && electron .",
+    "start": "electron .",
+    "test": "node --test tests/main.test.cjs",
+    "check": "node --check main.cjs && node --test tests/main.test.cjs",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "45.3.3",
+    "electron-builder": "26.18.0"
+  }
+}

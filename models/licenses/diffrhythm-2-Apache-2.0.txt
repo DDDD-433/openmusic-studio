@@ -1,0 +1,6 @@
+Model: DiffRhythm 2
+License: Apache-2.0
+Source URL: https://huggingface.co/ASLP-lab/DiffRhythm2
+License URL: https://huggingface.co/ASLP-lab/DiffRhythm2
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING

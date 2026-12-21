@@ -1,0 +1,65 @@
+{
+  "name": "kokoro-82m",
+  "license": "Apache-2.0 (weights and kokoro/misaki PyPI packages); spaCy/en_core_web_sm MIT",
+  "license_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "repo_id": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "default_port": 8300,
+  "openmusic_env": {
+    "OPENMUSIC_TTS_BACKEND": "kokoro",
+    "OPENMUSIC_KOKORO_URL": "http://127.0.0.1:8300"
+  },
+  "python": "3.11",
+  "pip_packages": [
+    "kokoro==0.9.4",
+    "soundfile==0.14.0",
+    "misaki[en]==0.9.4",
+    "huggingface-hub==2.4.0",
+    "torch==2.15.0",
+    "transformers==5.23.0",
+    "spacy==3.8.18",
+    "numpy==2.4.6"
+  ],
+  "g2p_model": {
+    "package": "en_core_web_sm",
+    "version": "3.8.0",
+    "wheel_url": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "license": "MIT",
+    "installed_manifest_sha256": "70ccf79fd687ed8adffd8965e554537dbf6de8abc21dc4e49b9e73729a363dc7"
+  },
+  "transitive_notes": {
+    "num2words": "LGPL (misaki transitive; venv only)",
+    "phonemizer-fork": "GPLv3+ (installed but stubbed at runtime)",
+    "espeakng-loader": "GPLv3+ (installed but stubbed at runtime)"
+  },
+  "voices": ["af_heart", "af_bella", "am_adam"],
+  "approx_download_mib": 330,
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 2351,
+      "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+    },
+    {
+      "path": "kokoro-v1_0.pth",
+      "bytes": 327212226,
+      "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4"
+    },
+    {
+      "path": "voices/af_heart.pt",
+      "bytes": 523425,
+      "sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff"
+    },
+    {
+      "path": "voices/af_bella.pt",
+      "bytes": 523425,
+      "sha256": "8cb64e02fcc8de0327a8e13817e49c76c945ecf0052ceac97d3081480e8e48d6"
+    },
+    {
+      "path": "voices/am_adam.pt",
+      "bytes": 523420,
+      "sha256": "ced7e284aba12472891be1da3ab34db84cc05cc02b5889535796dbf2d8b0cb34"
+    }
+  ]
+}

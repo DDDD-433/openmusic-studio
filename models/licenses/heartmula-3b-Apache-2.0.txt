@@ -1,0 +1,6 @@
+Model: HeartMuLa 3B
+License: Apache-2.0
+Source URL: https://github.com/HeartMuLa/heartlib
+License URL: https://github.com/HeartMuLa/heartlib
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING

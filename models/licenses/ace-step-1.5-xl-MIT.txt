@@ -1,0 +1,6 @@
+Model: ACE-Step 1.5 XL
+License: MIT
+Source URL: https://huggingface.co/ACE-Step/acestep-v15-xl-base
+License URL: https://huggingface.co/ACE-Step/acestep-v15-xl-base
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING

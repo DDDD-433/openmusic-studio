@@ -1,0 +1,10 @@
+Model: Kokoro-82M
+License: Apache-2.0
+License URL: https://huggingface.co/hexgrad/Kokoro-82M
+Source URL: https://huggingface.co/hexgrad/Kokoro-82M
+Inference code: https://github.com/hexgrad/kokoro (MIT)
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING
+(placeholder; archive the Apache-2.0 text from the official source before any
+release that ships or auto-installs this backend. espeak-ng (GPL) is an optional
+external fallback only - never bundled.)

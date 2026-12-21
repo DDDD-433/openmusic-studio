@@ -1,0 +1,6 @@
+Model: YuE2 3B
+License: CC BY-NC 4.0
+Source URL: https://github.com/multimodal-art-projection/YuE
+License URL: https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING

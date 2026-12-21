@@ -1,0 +1,7 @@
+Model: Qwen3-TTS
+License: Apache-2.0
+License URL: https://github.com/QwenLM/Qwen3-TTS
+Source URL: https://github.com/QwenLM/Qwen3-TTS
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING
+(placeholder; NOT integrated as a backend in this release.)

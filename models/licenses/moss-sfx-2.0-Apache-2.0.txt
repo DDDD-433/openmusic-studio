@@ -1,0 +1,10 @@
+Model: MOSS-SoundEffect 2.0
+License: Apache-2.0
+Source URL: https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0
+Code: https://github.com/OpenMOSS/MOSS-TTS (moss_soundeffect_v2 subpackage)
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING
+(this placeholder intentionally blocks license acceptance in the app; archive the full
+Apache-2.0 text from the official source before any release that ships or auto-installs
+this backend. The app treats the backend as an external optional local service and
+never bundles its weights.)

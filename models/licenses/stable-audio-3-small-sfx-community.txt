@@ -1,0 +1,9 @@
+Model: Stable Audio 3.0 Small SFX
+License: Stability AI Community License
+License URL: https://stability.ai/license
+Source URL: https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models
+
+INCOMPLETE — REPLACE WITH FULL LICENSE TEXT BEFORE SHIPPING
+(placeholder; Tier B opt-in only. Not integrated as a backend in this release —
+registry entry for transparency and future work. Free commercial use under USD
+1,000,000 annual revenue; enterprise license required above.)

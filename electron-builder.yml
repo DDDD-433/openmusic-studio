@@ -1,0 +1,73 @@
+# OpenMusic Studio — Electron Builder (Windows primary; mac DMG config only)
+# Exact Windows artifacts (take precedence over generic artifactName):
+#   dist/OpenMusicStudio-Setup-1.0.0.exe
+#   dist/OpenMusicStudio-1.0.0-portable.exe
+# Run via scripts/build-windows.ps1 with --projectDir apps/desktop.
+
+appId: ai.openmusic.studio
+productName: OpenMusic Studio
+asar: true
+copyright: Copyright © OpenMusic Studio
+
+# Version forced to 1.0.0 by scripts/build-windows.ps1 (extraMetadata). Artifact names embed it.
+# Paths are relative to apps/desktop (projectDir / cwd when packaging).
+directories:
+  output: ../../dist
+
+# Package only the desktop shell; never venv, secrets, Tier B weights, or GPL binaries.
+files:
+  - package.json
+  - main.cjs
+  - "**/*"
+  - "!**/.venv/**"
+  - "!**/venv/**"
+  - "!**/.env"
+  - "!**/.env.*"
+  - "!**/secrets/**"
+  - "!**/*secret*"
+  - "!**/models/**/weights/**"
+  - "!**/Tier-B*/**"
+  - "!**/tier-b*/**"
+  - "!**/*gpl*/**"
+  - "!**/*.md"
+  - "!**/*.map"
+  - "!**/tests/**"
+  - "!**/*.test.*"
+
+# Python API sidecar from T102 → resources/api/ (exe only; never the whole dist-api tree)
+extraResources:
+  - from: ../../dist-api/openmusic-api.exe
+    to: api/openmusic-api.exe
+
+win:
+  icon: assets/app.ico
+  electronLanguages:
+    - en-US
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+# Exact artifact names per target (override any generic artifactName).
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  artifactName: OpenMusicStudio-Setup-${version}.exe
+
+portable:
+  artifactName: OpenMusicStudio-${version}-portable.exe
+
+mac:
+  icon: assets/app.icns
+  target:
+    - dmg
+  artifactName: OpenMusicStudio-${version}.${ext}
+
+# No auto-update / no publish channel
+publish: null
