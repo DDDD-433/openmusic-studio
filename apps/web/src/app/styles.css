@@ -222,6 +222,8 @@ input[type='range'] { width: 100%; height: 3px; accent-color: var(--accent); }
 .first-project-card .eyebrow { margin: 0 0 6px; }
 .first-project-card h2 { margin: 0; font-size: 15px; }
 .first-project-card p:not(.eyebrow) { margin: 5px 0 12px; color: #a1a794; font-size: 10px; }
+.first-project-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.first-project-actions + p { margin-bottom: 0; }
 .first-project-card .button { min-height: 31px; padding: 0 11px; font-size: 9px; }
 .generation-card { margin: 16px 0 0; padding: 15px 18px 13px; border: 1px solid #34402d; border-radius: 9px; background: linear-gradient(95deg, #172016, #131715); }
 .generation-card-top { display: flex; align-items: center; gap: 11px; }

@@ -8,6 +8,9 @@ type Mode = 'idea' | 'custom';
 const ACESTEP_DOCS_URL = 'https://github.com/ace-step/ACE-Step-1.5';
 const ACESTEP_MODEL_IDS = new Set(['ace-step-1.5', 'ace-step-1.5-xl']);
 
+const STARTER_PROJECT = 'Studio walkthrough';
+const STARTER_PROMPT = 'Soft electric piano over a swung drum groove, with a mellow bassline and no vocals.';
+
 type SavePresetKind = 'style' | 'persona' | 'lyrics';
 
 interface AppliedPreset {
@@ -17,7 +20,7 @@ interface AppliedPreset {
 }
 
 export function StudioPage() {
-  const { project, openProjectDialog, models, allowRestricted, allowNoncommercial, health, refreshHealth, switchMusicBackend } = useApp();
+  const { project, addProject, loadError, openProjectDialog, models, allowRestricted, allowNoncommercial, health, refreshHealth, switchMusicBackend } = useApp();
   const [mode, setMode] = useState<Mode>('idea');
   const [prompt, setPrompt] = useState('');
   const [lyrics, setLyrics] = useState('');
@@ -30,6 +33,10 @@ export function StudioPage() {
   const [thinking, setThinking] = useState(true);
   const [variants, setVariants] = useState(2);
   const [advanced, setAdvanced] = useState(false);
+  const [starterBusy, setStarterBusy] = useState(false);
+  const [starterError, setStarterError] = useState('');
+  const [focusStarter, setFocusStarter] = useState(false);
+  const promptInput = useRef<HTMLTextAreaElement>(null);
   const [generation, setGeneration] = useState<Generation>();
   const [songId, setSongId] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,6 +56,7 @@ export function StudioPage() {
   const navigate = useNavigate();
 
   const mockMode = health?.backends?.music === 'mock';
+  const showStarter = mockMode && !loadError && !prompt && !lyrics && !referenceAssetId;
   const aceStepMode = health?.backends?.music === 'acestep';
   const aceStepUnavailable = aceStepMode && health?.backends?.music_available === false;
   const backendReady = !aceStepUnavailable;
@@ -251,6 +259,32 @@ export function StudioPage() {
     }
   };
 
+  useEffect(() => {
+    if (project && focusStarter) {
+      promptInput.current?.focus();
+      setFocusStarter(false);
+    }
+  }, [project, focusStarter]);
+
+  const createStarter = async () => {
+    if (!mockMode || project || starterBusy) return;
+    setStarterBusy(true);
+    setStarterError('');
+    try {
+      await addProject(STARTER_PROJECT);
+      setMode('idea');
+      setPrompt((current) => current || STARTER_PROMPT);
+      setInstrumental(true);
+      setDuration(10);
+      setVariants(1);
+      setFocusStarter(true);
+    } catch (cause) {
+      setStarterError(cause instanceof Error ? cause.message : 'Could not create the demo project. Try again.');
+    } finally {
+      setStarterBusy(false);
+    }
+  };
+
   const submit = async (event?: React.FormEvent) => {
     event?.preventDefault();
     if (!project) { openProjectDialog(); return; }
@@ -262,7 +296,7 @@ export function StudioPage() {
       setError({ message: 'No eligible music model is available.', details: 'Open Models to review the available models and their licenses.' });
       return;
     }
-    if (!prompt.trim()) return;
+    if (!canGenerate) return;
     setBusy(true);
     setError(undefined);
     setGeneration(undefined);
@@ -331,7 +365,7 @@ export function StudioPage() {
 
   return (
     <div className="studio-page">
-      <PageHeading eyebrow="YOUR CREATIVE SPACE" title="Make something real." subtitle="A little idea can become a whole song." actions={<span className="save-indicator"><span className="status-dot online" /> Saved to Library</span>} />
+      <PageHeading eyebrow="YOUR CREATIVE SPACE" title="Music studio" subtitle="Sketch an instrumental or add lyrics for a vocal track." />
 
       {aceStepUnavailable && <section className="backend-unavailable" role="alert" aria-labelledby="backend-unavailable-title">
         <span className="backend-unavailable-icon">!</span>
@@ -356,7 +390,7 @@ export function StudioPage() {
       {mockMode && <section className="backend-mock" aria-labelledby="backend-mock-title">
         <div className="backend-mock-copy">
           <strong id="backend-mock-title">Mock mode is selected.</strong>
-          <p>Mock audio is active. Connect ACE-Step to use the real local music backend.</p>
+          <p>Mock mode makes synthetic WAVs for checking the workflow, not AI-generated music. Connect ACE-Step for local model generation.</p>
           {backendActionError && <p className="backend-action-error" role="alert">{backendActionError}</p>}
         </div>
         <button className="button secondary" type="button" onClick={() => void changeBackend('acestep')} disabled={backendAction !== null}>
@@ -367,7 +401,23 @@ export function StudioPage() {
       {!project ? (
         <section className="first-project-card">
           <div className="first-project-art"><span>♫</span><i /><i /><i /></div>
-          <div><p className="eyebrow">WELCOME TO OPENMUSIC</p><h2>Start with a project</h2><p>Create a space for your songs, prompts and versions.</p><button className="button primary" onClick={openProjectDialog}>Create project <span>↗</span></button></div>
+          <div>
+            <p className="eyebrow">WELCOME TO OPENMUSIC</p>
+            <h2>Start with a project</h2>
+            <p>Create a space for your songs, prompts and versions.</p>
+            <div className="first-project-actions">
+              <button className="button primary" type="button" onClick={openProjectDialog} disabled={starterBusy}>Create project <span>↗</span></button>
+              {showStarter && (
+                <button className="button secondary" type="button" onClick={() => void createStarter()} disabled={starterBusy}>
+                  {starterBusy ? 'Creating demo project…' : 'Create demo project'}
+                </button>
+              )}
+            </div>
+            {showStarter && (
+              <p>The demo loads an editable prompt for one 10-second take. Nothing runs until you choose Generate song.</p>
+            )}
+            {starterError && <p className="inline-error" role="alert">{starterError}</p>}
+          </div>
         </section>
       ) : null}
 
@@ -425,6 +475,7 @@ export function StudioPage() {
         <div className="prompt-wrap">
           <textarea
             id="song-prompt"
+            ref={promptInput}
             value={prompt}
             onChange={(event) => setPrompt(event.target.value.slice(0, 512))}
             placeholder="Describe your song — style, mood, subject, instruments."

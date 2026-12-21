@@ -24,8 +24,8 @@ pnpm dev
 
 Open the Vite URL printed in the terminal (usually `http://127.0.0.1:5173`). The API must be able to bind to `127.0.0.1:8000` first. If either port is already in use, stop the conflicting development server only if it is yours, then retry.
 
-1. Choose **Create project** and name it **Demo**.
-2. In **Describe your song**, enter `warm indie pop with acoustic guitar`, then select **Generate song**.
+1. On an empty workspace, choose **Create demo project**. This creates a local project and loads an editable prompt for one 10-second instrumental take. It does not start generation.
+2. Edit the prompt if you want, then select **Generate song**.
 3. Play **Version 1**. Select **New version**, switch back to the original, and choose **Export → WAV**.
 
 This is a workflow demo: mock mode writes a synthetic WAV, not a real AI-generated song. Its data directory is separate from any existing OpenMusic work. Initial dependency installation uses the network; the mock workflow does not need a model server. For a real track, install [the separate local ACE-Step backend](docs/ACE-STEP.md) and enable it explicitly. Desktop packaging is separate; see [the release notes](docs/RELEASE-1.0.0.md).

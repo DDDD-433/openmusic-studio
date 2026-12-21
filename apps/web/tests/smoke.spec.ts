@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect, type APIRequestContext } from '@playwright/test';
 
 async function waitForBackend(request: APIRequestContext) {
@@ -93,4 +94,65 @@ test('unavailable ACE-Step is explicit and never falls back', async ({ page }) =
     'href', 'https://github.com/ace-step/ACE-Step-1.5',
   );
   await expect(page.getByRole('button', { name: /Generate song/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Create demo project' })).toHaveCount(0);
+});
+
+test('empty mock workspace starts a demo without generating until asked', async ({ page, request }) => {
+  test.setTimeout(60000);
+  await waitForBackend(request);
+
+  // Keep first-run UI deterministic alongside tests sharing the mock server.
+  // Project creation, song generation and the WAV download all reach the real API.
+  await page.route('**/api/projects', (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: { items: [] } });
+    return route.continue();
+  });
+  const songRequests: unknown[] = [];
+  page.on('request', (req) => {
+    if (req.method() === 'POST' && new URL(req.url()).pathname === '/api/songs') {
+      songRequests.push(req.postDataJSON());
+    }
+  });
+
+  await page.goto('/');
+  const starter = page.getByRole('button', { name: 'Create demo project', exact: true });
+  await expect(starter).toBeVisible();
+  const draft = page.getByLabel('Describe your song');
+  await draft.fill('Keep my existing draft');
+  await expect(starter).toHaveCount(0);
+  await draft.clear();
+
+  const projectResponse = page.waitForResponse((response) =>
+    response.request().method() === 'POST' && new URL(response.url()).pathname === '/api/projects'
+  );
+  await starter.click();
+  const response = await projectResponse;
+  expect(response.ok()).toBeTruthy();
+  const project = await response.json() as { id: string; name: string };
+  expect(project.name).toBe('Studio walkthrough');
+  await expect(page.getByLabel('Current project')).toHaveValue(project.id);
+  await expect(draft).toBeFocused();
+  await expect(draft).toHaveValue(/Soft electric piano/);
+  expect(songRequests).toEqual([]);
+
+  await draft.fill('My edited demo prompt');
+  await page.getByRole('button', { name: /Generate song/ }).click();
+  await expect(page).toHaveURL(/\/songs\//, { timeout: 40000 });
+  expect(songRequests).toHaveLength(1);
+  expect(songRequests[0]).toMatchObject({
+    project_id: project.id,
+    prompt: 'My edited demo prompt',
+    instrumental: true,
+    params: { duration_s: 10, variants: 1 },
+  });
+  await expect(page.getByRole('tab', { name: 'Version 1' })).toBeVisible();
+  await page.getByRole('button', { name: '↧ Export', exact: true }).click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('menuitem', { name: /WAV/ }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/\.wav$/);
+  expect(await download.failure()).toBeNull();
+  const wav = await readFile(await download.path());
+  expect(wav.subarray(0, 4).toString()).toBe('RIFF');
+  expect(wav.subarray(8, 12).toString()).toBe('WAVE');
 });
